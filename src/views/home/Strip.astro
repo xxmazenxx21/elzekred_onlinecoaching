@@ -1,0 +1,18 @@
+---
+/** A quiet interlude between the wall and the questions: two photos that drift apart on the scroll (global data-parallax). Decorative. */
+import { Picture } from 'astro:assets';
+import kettlebells from '../../assets/media/strip-kettlebells.jpg';
+import chalk from '../../assets/media/strip-chalk.jpg';
+---
+<div class="strip container" aria-hidden="true">
+  <div class="strip__a"><div data-parallax="0.06"><Picture src={kettlebells} formats={['avif', 'webp']} widths={[480, 760, 1100]} sizes="(min-width: 1024px) 560px, 58vw" alt="" loading="lazy" /></div></div>
+  <div class="strip__b"><div data-parallax="0.14"><Picture src={chalk} formats={['avif', 'webp']} widths={[320, 480, 800]} sizes="(min-width: 1024px) 330px, 36vw" alt="" loading="lazy" /></div></div>
+</div>
+
+<style>
+  .strip { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-4); padding-block: 12vh 30vh; }
+  .strip__a, .strip__b { overflow: clip; border: 6px solid var(--color-raised); background: var(--color-raised); }
+  .strip__a { width: min(58vw, 560px); }
+  .strip__b { width: min(34vw, 330px); translate: 0 18%; }
+  .strip :global(img) { width: 100%; height: auto; scale: 1.12; }
+</style>

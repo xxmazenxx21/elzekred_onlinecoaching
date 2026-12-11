@@ -12,9 +12,9 @@ What this repo starts with, how to extend it, how to run QA. Rules: `CLAUDE.md`.
 | Forms | `src/lib/forms.ts` (validation, URL prefill, `TODO(endpoint)`) — its messages go into `i18n` with the first form |
 | Design tokens | `src/styles/tokens.css` (brand palette) · `src/styles/base.css` |
 | Motion engine | `src/motion/index.ts` (entry) · `smooth-scroll.ts` (Lenis) · `globals/` (data-* attributes) · `near.ts` |
-| Footage engine | `src/motion/loops.ts` (loops that play inside the stage) · `reel.ts` (video driven by scroll) · `videoPlate()` in `stage/acts/util.ts` — ready, not used yet |
+| Footage engine | `src/motion/loops.ts` (loops that play inside the stage) · `reel.ts` (video driven by scroll, not used yet) · `videoPlate()` in `stage/acts/util.ts` |
 | 3D stage | `src/motion/stage/{stage,index,tier,bridge,prepare}.ts` · `acts/` · `shaders/` |
-| The page | `src/views/home/*` · director `scenes/bar.ts` · act `stage/acts/bar.ts` + `bar-poses.ts` + `shaders/bar.glsl.ts` · storyboard `docs/home-creative-treatment.md` |
+| The page | `src/views/home/*` · director `scenes/gym.ts` · act `stage/acts/gym/` + `shaders/gym.glsl.ts` · storyboard `docs/gym-walkthrough-treatment.md` |
 | QA | `scripts/qa-*.mjs` |
 
 Floating WhatsApp button: number in `src/data/offer.ts`, flag `features.whatsappFloat` in `src/lib/site.ts`.
@@ -45,10 +45,22 @@ A scene never imports three. An act never reads scroll. One renderer and one can
 3. Add `.is-scrub` to the root (QA looks for it). Horizontal values × `env.dir`. No device branches. `env.reduce` (the OS asks for
    reduced motion): return early, leaving the composed state.
 
+## Change the gym
+
+| To change | Edit |
+| --------- | ---- |
+| where the camera stands at a section | `acts/gym/path.ts` (`WIDE` / `TALL`) |
+| when it gets there | the section's `data-stop` + `measure()` in `scenes/gym.ts` |
+| rooms, equipment, lamps, pictures | `acts/gym/layout.ts` (metres; x is mirrored for RTL) |
+| which lamps are on | `lights()` in `acts/gym/index.ts` (groups: `lights.ts` `G`) |
+| what moves (shutter, bar, lockers, plates) | `props()` in `acts/gym/index.ts`, driven by `bridge.gym` |
+
+After a visible change, re-shoot the stills `public/media/img/gym-*.webp` (no-WebGL / no-JS page) at 1600 × 900 and 780 × 1300.
+
 ## Add an act
 
 1. **Bridge**: export one commented object in `stage/bridge.ts` (`export const mine = { progress: 0 }`).
-2. **Act**: copy the structure of `stage/acts/bar.ts` → `acts/mine.ts`, shaders in `stage/shaders/mine.glsl.ts`. Colours through
+2. **Act**: copy the structure of `stage/acts/gym/index.ts` → `acts/mine.ts`, shaders in `stage/shaders/mine.glsl.ts`. Colours through
    `token('--color-…', host)`. Solid 3D → own render target in `prerender`; flat footage → `scene` draws directly
    (then also set `ratio: { max: 2, min: 1 }` and use `videoPlate()`).
 3. **Prepare**: call `prepareWorld(renderer, { world, camera, target, textures })` in `prepare`. It uploads the textures

@@ -1,6 +1,10 @@
 ---
-/** About the coach. Two real photos, both shown small (WhatsApp resolution: never upscaled). */
+/**
+ * About the coach: the framed wall. The 3D hangs his two real photos on it (a mirror, a print); the photos below are the
+ * same pictures for the no-WebGL / no-JS page and, always, for screen readers. WhatsApp resolution: never upscaled.
+ */
 import { Picture } from 'astro:assets';
+import Still from '../../components/Still.astro';
 import back from '../../assets/media/about-back.jpg';
 import mirror from '../../assets/media/about-mirror.jpg';
 import { pending } from '../../data/offer';
@@ -12,13 +16,14 @@ const t = useTranslations(lang);
 const sport = pending.sport[lang];
 const facts = [pending.certification[lang]].filter(Boolean);
 ---
-<section class="about section" id="about" data-shot="about" aria-labelledby="about-title">
-  <div class="container about__in">
+<section class="about stop" id="about" data-stop="about" aria-labelledby="about-title">
+  <Still name="about" />
+  <div class="stop__view container about__in">
     <div class="about__photos">
-      <div class="about__back"><div data-parallax="0.04"><Picture src={back} formats={['avif', 'webp']} widths={[320, 440]} sizes="(min-width: 1024px) 400px, 62vw" alt={t.about.altBack} loading="lazy" /></div></div>
-      <div class="about__mirror"><div data-parallax="0.12"><Picture src={mirror} formats={['avif', 'webp']} widths={[200, 264]} sizes="(min-width: 1024px) 240px, 40vw" alt={t.about.altMirror} loading="lazy" /></div></div>
+      <div class="about__mirror"><Picture src={mirror} formats={['avif', 'webp']} widths={[200, 264]} sizes="(min-width: 1024px) 240px, 36vw" alt={t.about.altMirror} loading="lazy" /></div>
+      <div class="about__back"><Picture src={back} formats={['avif', 'webp']} widths={[320, 440]} sizes="(min-width: 1024px) 340px, 46vw" alt={t.about.altBack} loading="lazy" /></div>
     </div>
-    <div class="about__text on-ink">
+    <div class="about__text panel">
       <h2 id="about-title" data-split="words">{t.about.title}</h2>
       <p>{t.about.intro}{sport && ` ${sport}`}. {t.about.text}</p>
       {facts.length > 0 && <ul class="about__facts" role="list">{facts.map((f) => <li>{f}</li>)}</ul>}
@@ -27,16 +32,16 @@ const facts = [pending.certification[lang]].filter(Boolean);
 </section>
 
 <style>
-  .about__in { display: grid; gap: var(--space-7); align-items: center; }
-  .about__photos { position: relative; display: flex; align-items: flex-end; padding-block-end: var(--space-6); }
-  .about__back { width: min(62vw, 400px); overflow: clip; border-radius: var(--radius-md); }
-  .about__mirror { width: min(40vw, 240px); margin-inline-start: -14vw; margin-block-end: calc(-1 * var(--space-6)); overflow: clip; border-radius: var(--radius-md); box-shadow: 0 0 0 6px var(--color-bg); }
+  .about { --stop: 190lvh; }
+  .about__in { gap: var(--space-6); }
+  .about__photos { display: flex; align-items: center; gap: var(--space-4); }
+  .about__photos > div { overflow: clip; border: 6px solid var(--color-raised); outline: 1px solid var(--color-border); background: var(--color-raised); }
+  .about__back { width: min(46vw, 340px); }
+  .about__mirror { width: min(36vw, 240px); }
   .about__photos :global(img) { width: 100%; height: auto; }
-  .about__text { display: grid; gap: var(--space-5); }
-  .about__text p { font-size: var(--text-lg); line-height: 1.8; max-width: 38rem; }
+  /* once the 3D wall is on screen the photos hang there: these stay for screen readers only */
+  :global(.world:has(.stage-host.is-drawing)) .about__photos { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .about__text { display: grid; gap: var(--space-5); justify-self: end; width: min(100%, 36rem); }
+  .about__text p { font-size: var(--text-lg); line-height: 1.8; }
   .about__facts { display: flex; flex-wrap: wrap; gap: var(--space-3); color: var(--color-ink-muted); }
-  @media (min-width: 1024px) {
-    .about__in { grid-template-columns: auto 1fr; gap: var(--space-9); }
-    .about__mirror { margin-inline-start: -72px; }
-  }
 </style>

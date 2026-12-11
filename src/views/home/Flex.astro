@@ -1,63 +1,44 @@
 ---
 /**
- * Rigid breaks, flexible lives — the signature moment. Scene: scenes/flex.ts (texts) · 3D: poses "steel" → "ribbon",
- * centred on .flex__visual. Without the scene (no JS, reduced motion) it is plain flow: broken bar, text, ribbon, text.
+ * Rigid breaks, flexible lives — the signature moment. Scene: scenes/flex.ts (texts) · 3D: the loaded bar falls from the rack,
+ * then the camera turns to the rings and bands. Without the scene (no JS, reduced motion) it is plain flow.
  */
+import Still from '../../components/Still.astro';
 import { useTranslations, type Lang } from '../../i18n';
 
 interface Props { lang: Lang }
 const t = useTranslations(Astro.props.lang);
 ---
-<section class="flex" data-scene="flex" data-shot="flex" aria-label={t.flex.b.title}>
+<section class="flex" data-scene="flex" data-stop="rack" aria-label={t.flex.b.title}>
+  <Still name="rack" />
   <div class="flex__sticky">
-    <div class="flex__visual" data-flex-visual aria-hidden="true">
-      <svg class="still flex__still flex__still--a" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid meet">
-        <g fill="none" stroke-linecap="butt">
-          <g stroke="var(--color-raised)" stroke-width="26"><path d="M60 90L250 100M262 108L450 150M470 176L640 236M700 214L880 140M900 128L1140 92" /></g>
-          <g stroke="var(--color-accent)" stroke-width="2"><path d="M60 77L250 87M262 95L450 137M470 163L640 223M700 201L880 127M900 115L1140 79" /></g>
-        </g>
-      </svg>
-      <svg class="still flex__still flex__still--b" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid slice">
-        <g fill="none" stroke="var(--color-accent)">
-          {[0, 1, 2, 3, 4].map((i) => <path stroke-width={i === 2 ? 14 : 8} opacity={1 - Math.abs(i - 2) * 0.28} d={`M-20 ${150 + i * 18}C200 ${20 + i * 26} 340 ${40 + i * 8} 560 ${150 + i * 14}S960 ${300 - i * 10} 1220 ${80 + i * 22}`} />)}
-        </g>
-      </svg>
-    </div>
     <div class="flex__texts container">
       <div class="flex__block flex__a"><h2>{t.flex.a.title}</h2><p>{t.flex.a.text}</p></div>
-      <div class="flex__block flex__b"><h2>{t.flex.b.title}</h2><p>{t.flex.b.text}</p></div>
+      <div class="flex__block flex__b" data-stop="rings"><h2>{t.flex.b.title}</h2><p>{t.flex.b.text}</p></div>
     </div>
   </div>
 </section>
 
 <style>
-  .flex { position: relative; }
-  .flex__sticky { position: relative; padding-block: var(--section-y); overflow: clip; }
-  .flex__visual { height: 34vh; position: relative; }
-  .flex__still { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
-  .flex__still--a { display: none; }
-  .flex__texts { position: relative; display: grid; gap: var(--space-8); margin-block-start: var(--space-6); }
+  .flex__sticky { position: relative; min-height: 100vh; display: grid; align-items: end; padding-block: 50vh var(--space-8); overflow: clip; }
+  .flex__texts { position: relative; display: grid; gap: var(--space-8); isolation: isolate; }
   .flex__block { display: grid; gap: var(--space-4); max-width: 46rem; }
   .flex__block h2 { font-size: var(--text-3xl); }
   .flex__block p { font-size: var(--text-lg); line-height: 1.7; }
-
-  .flex:not(:global(.is-scrub)) .flex__texts { background: var(--color-bg); }   /* the journey's thread starts behind this text */
-
-  .flex:global(.is-scrub) { height: 340vh; height: 340lvh; }
-  .flex:global(.is-scrub) .flex__sticky { position: sticky; top: 0; height: 100vh; height: 100lvh; padding: 0; display: grid; align-items: end; }
-  .flex:global(.is-scrub) .flex__visual { position: absolute; inset: 0; height: auto; bottom: 38%; }
-  .flex:global(.is-scrub) .flex__still--a { display: block; }
+  /* the dark the texts stand on: as tall as the texts, whatever the screen */
+  .flex__texts::before {
+    content: ''; position: absolute; z-index: -1; inset: -84px -50vw -50vh;
+    background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--color-bg) 78%, transparent) 84px, color-mix(in srgb, var(--color-bg) 92%, transparent) 200px, var(--color-bg) 60%);
+  }
+  .flex:global(.is-scrub) { height: 360vh; height: 360lvh; }
+  .flex:global(.is-scrub) .flex__sticky { position: sticky; top: 0; height: 100vh; height: 100lvh; padding: 0; }
   .flex:global(.is-scrub) .flex__texts { margin: 0 auto; padding-block-end: calc(100lvh - 100svh + 92px); }   /* clear of the browser bar and the WhatsApp button */
   .flex:global(.is-scrub) .flex__block { grid-area: 1 / 1; align-self: end; }
-  /* the dark the texts stand on: as tall as the texts, whatever the screen */
-  .flex:global(.is-scrub) .flex__texts { isolation: isolate; }
-  .flex:global(.is-scrub) .flex__texts::before {
-    content: ''; position: absolute; z-index: -1; inset: -84px -50vw -50vh;
-    background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--color-bg) 92%, transparent) 84px, var(--color-bg) 160px);
-  }
+  /* wide: the dark is at the text's side, so the bar can be seen hitting the floor next to it */
   @media (min-width: 1024px) {
-    .flex:global(.is-scrub) .flex__still--a { display: block; }
-  .flex:global(.is-scrub) .flex__texts { padding-block-end: var(--space-8); }
-    .flex:global(.is-scrub) .flex__visual { bottom: 34%; }
+    .flex__block { max-width: 36rem; }
+    .flex__texts::before { inset: -100vh -50vw -50vh; background: linear-gradient(to right, color-mix(in srgb, var(--color-bg) 88%, transparent) 24%, color-mix(in srgb, var(--color-bg) 76%, transparent) 44%, transparent 62%); }
+    :global([dir='rtl']) .flex__texts::before { background: linear-gradient(to left, color-mix(in srgb, var(--color-bg) 88%, transparent) 24%, color-mix(in srgb, var(--color-bg) 76%, transparent) 44%, transparent 62%); }
   }
+  @media (min-width: 1024px) { .flex:global(.is-scrub) .flex__texts { padding-block-end: var(--space-8); } }
 </style>

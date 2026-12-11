@@ -1,7 +1,7 @@
 # Elzekred (الزقرد) — online coaching landing page
 
 Bilingual (Arabic / English) static site: Astro 7 + GSAP + Lenis + three.js.
-Storyboard of the page: `docs/home-creative-treatment.md`.
+Storyboard of the page: `docs/gym-walkthrough-treatment.md`.
 
 - Rules for Claude Code: `CLAUDE.md`
 - What is in the repo, how to add an act / scene / section, how to run QA: `docs/starter-notes.md`

@@ -52,8 +52,14 @@ bdi { unicode-bidi: isolate; }
 .section   { padding-block: var(--section-y); }
 .stack > * + * { margin-block-start: var(--space-4); }
 [id] { scroll-margin-block-start: 88px; }
-/* text the 3D line may cross on its way: the line passes behind a soft patch of page colour */
-.on-ink { background: var(--color-bg); box-shadow: 0 0 26px 18px var(--color-bg); }
+/* text over the 3D gym stands on this */
+.panel { background: color-mix(in srgb, var(--color-bg) 88%, transparent); border-radius: var(--radius-md); padding: clamp(1.25rem, 1rem + 1.6vw, 2.5rem); }
+/* a stop on the walk: a tall block whose content stays on screen while the camera stands there */
+.stop__view { display: grid; padding-block: 30vh 10vh; }
+.js:not(.reduce) .stop { min-height: var(--stop, 165lvh); }
+.js:not(.reduce) .stop__view { position: sticky; top: 0; height: 100vh; height: 100lvh; align-content: end; padding-block: 76px calc(100lvh - 100svh + 92px); pointer-events: none; }
+.stop__view > * { pointer-events: auto; }
+@media (min-width: 1024px) { .js:not(.reduce) .stop__view { align-content: center; padding-block: 76px 40px; } }
 
 .visually-hidden {
   position: absolute !important; width: 1px; height: 1px; overflow: hidden;
@@ -96,7 +102,7 @@ bdi { unicode-bidi: isolate; }
    (failsafe).
    ========================================================================== */
 .still { pointer-events: none; }
-/* css-tier / no-JS stills of what the 3D bar draws: gone as soon as the WebGL tier is running */
+/* css-tier / no-JS stills of the 3D gym: gone as soon as the WebGL tier is running */
 .js:not([data-tier='css']) .still { display: none !important; }
 
 .preloader { display: none; }

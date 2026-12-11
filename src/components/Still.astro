@@ -1,0 +1,20 @@
+---
+/**
+ * A still of the 3D gym behind one section: only without WebGL (css tier) or without JavaScript (class `still`, base.css).
+ * Files: public/media/img/gym-<name>.webp (wide, 1600 × 900) and gym-<name>-m.webp (tall, 780 × 1300).
+ */
+interface Props { name: string; alt?: string }
+const { name, alt = '' } = Astro.props;
+---
+<div class="still scene-still" aria-hidden={alt ? undefined : 'true'}>
+  <picture>
+    <source media="(min-aspect-ratio: 1/1)" srcset={`/media/img/gym-${name}.webp`} />
+    <img src={`/media/img/gym-${name}-m.webp`} width="780" height="1300" alt={alt} loading="lazy" decoding="async" />
+  </picture>
+</div>
+
+<style>
+  .scene-still { position: absolute; inset: 0; z-index: -1; }
+  .scene-still img { position: sticky; top: 0; width: 100%; height: 100vh; height: 100lvh; max-height: 100%; object-fit: cover; }
+  .scene-still picture { display: block; height: 100%; }
+</style>
