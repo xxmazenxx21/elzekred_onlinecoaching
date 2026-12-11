@@ -20,11 +20,11 @@ dispatches `site:intro-done`. A new logo only has to keep those two classes.
 
 Pinned; scrolling plays the footage frame by frame; the captions take turns from their `data-at`.
 
-### bar — the director of the one 3D act (`scenes/bar.ts` → `bridge.bar` → `acts/bar.ts`)
+### gym — the director of the one 3D act (`scenes/gym.ts` → `bridge.gym` → `acts/gym/`)
 
-`.world` (views/HomePage.astro) stacks photo (z 0) → sticky canvas, screen-blended (z 1) → sections (z 2). The `cues` list in
-`scenes/bar.ts` is the storyboard: between scroll `a` and `b` the previous pose becomes `pose`. A new look = a pose name in
-`bridge.ts`, a function in `acts/bar-poses.ts`, its DOM anchors in `measure`, a cue.
+`.world` (views/HomePage.astro) stacks the first still (z 0) → sticky canvas (z 1) → sections (z 2). Every `[data-stop]`
+element holds the camera at its stop while it is read; between stops the camera walks (`gym.k`, a float along `WALK`).
+A new stop = a name in `bridge.ts` `WALK`, a view in `acts/gym/path.ts`, a `data-stop` in the markup.
 
 ## Patterns worth copying
 
@@ -42,4 +42,4 @@ Pinned; scrolling plays the footage frame by frame; the captions take turns from
 
 ## Page storyboard
 
-See `docs/home-creative-treatment.md`.
+See `docs/gym-walkthrough-treatment.md`.

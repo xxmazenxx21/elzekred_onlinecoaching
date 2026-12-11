@@ -6,7 +6,7 @@ description: The site's animation system — GSAP + ScrollTrigger + Lenis, the d
 # Motion System
 
 Code = source of truth: `src/motion/**` + `src/components/{BgVideo,ImageSequence,Lottie,Preloader}.astro`.
-Working example of the whole chain: `scenes/bar.ts` → `stage/bridge.ts` → `stage/acts/bar.ts`.
+Working example of the whole chain: `scenes/gym.ts` → `stage/bridge.ts` → `stage/acts/gym/`.
 `reference.md` = scene patterns + the page storyboard. Step-by-step recipes: `docs/starter-notes.md`.
 Media sourcing / optimizing = skill **site-media**.
 

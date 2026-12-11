@@ -16,7 +16,7 @@ gsap.defaults({ ease: 'expo.out', duration: 0.9 });
 /**
  * Every visitor gets the same full motion and 3D: no saveData or device-capability branch anywhere — do not add one.
  * The one exception is the visitor's own OS setting `prefers-reduced-motion` (client brief): `env.reduce` = static
- * composed frames — no Lenis, no intro, no scrub, no sticky holds; the 3D bar still draws, with its time frozen.
+ * composed frames — no Lenis, no intro, no scrub, no sticky holds; the 3D gym still draws: the camera cuts from stop to stop and cross-fades.
  */
 export type MotionEnv = {
   rtl: boolean;

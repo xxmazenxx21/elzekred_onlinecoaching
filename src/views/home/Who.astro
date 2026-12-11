@@ -1,59 +1,50 @@
 ---
-/** Who it is for: three cards hanging from the bar (3D: pose "hang"; the measured points are .who__bar and the cards). */
+/** Who it is for: the hall, then three training zones — one card per zone, held on screen while the camera stands there. */
+import { Picture } from 'astro:assets';
+import Still from '../../components/Still.astro';
+import base from '../../assets/media/zone-base.jpg';
+import hybrid from '../../assets/media/zone-hybrid.jpg';
+import athlete from '../../assets/media/zone-athlete.jpg';
 import { packages } from '../../data/offer';
 import { useTranslations, type Lang } from '../../i18n';
 
 interface Props { lang: Lang }
 const t = useTranslations(Astro.props.lang);
+const photos = { base, hybrid, athlete };
 ---
-<section class="who section" data-shot="who" aria-labelledby="who-title">
-  <div class="container">
-    <h2 class="who__title on-ink" id="who-title" data-split="words">{t.who.title}</h2>
-    <div class="who__rig">
-      <div class="who__bar" data-hang-bar aria-hidden="true"><span class="still"></span></div>
-      <ul class="who__cards" role="list">
-        {packages.map((p) => (
-          <li class="who__hang" data-hang>
-            <span class="who__line still" aria-hidden="true"></span>
-            <a class="who__card" href={`#${p.id}`}>
-              <h3>{t.who.items[p.id].title}</h3>
-              <p>{t.who.items[p.id].text}</p>
-              <span class="who__link">{t.who.link.replace('{name}', p.name)}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </div>
+<section class="who" aria-labelledby="who-title">
+  <Still name="hall" alt={t.hero.alt} />
+  <div class="who__head container" data-stop="hall">
+    <h2 class="who__title panel" id="who-title" data-split="words">{t.who.title}</h2>
   </div>
+  <ul class="who__cards" role="list">
+    {packages.map((p) => (
+      <li class="stop" data-stop={p.id}>
+        <Still name={p.id} />
+        <div class="stop__view container">
+          <a class="who__card panel" href={`#${p.id}`} data-reveal="fade">
+            <span class="who__photo"><Picture src={photos[p.id]} formats={['avif', 'webp']} widths={[432, 700, 860]} sizes="(min-width: 480px) 432px, 92vw" alt="" loading="lazy" /></span>
+            <h3>{t.who.items[p.id].title}</h3>
+            <p>{t.who.items[p.id].text}</p>
+            <span class="who__link">{t.who.link.replace('{name}', p.name)}</span>
+          </a>
+        </div>
+      </li>
+    ))}
+  </ul>
 </section>
 
 <style>
-  .who__title { max-width: 16em; }
-  .who__rig { position: relative; margin-block-start: var(--space-6); }
-  .who__bar { height: 1px; }
-  .who__bar .still { display: block; height: 3px; background: var(--color-accent); }
-  .who__cards { display: grid; gap: var(--space-7); padding-block-start: clamp(56px, 9vw, 120px); }
-  .who__hang { position: relative; }
-  .who__line { position: absolute; inset-inline-start: 50%; bottom: 100%; width: 2px; height: clamp(56px, 9vw, 120px); background: var(--color-accent); }
-  .who__card {
-    position: relative; height: 100%; display: grid; align-content: start; gap: var(--space-3);
-    padding: var(--space-6) var(--space-5); border-radius: var(--radius-md);
-    background: var(--color-surface); border: 1px solid var(--color-border); border-block-start: 3px solid var(--color-accent);
-    text-decoration: none; transform-origin: 50% 0;
-    transition: background-color var(--dur-base) var(--ease-out);
-  }
+  .who__head { min-height: 100vh; min-height: 100lvh; display: grid; align-items: end; justify-items: center; padding-block-end: 12vh; text-align: center; }
+  .who__cards > li { position: relative; isolation: isolate; }      /* each zone keeps its own still */
+  .who__title { max-width: 18em; }
+  .who__card { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); width: min(100%, 27rem); text-decoration: none; border-block-start: 3px solid var(--color-accent); overflow: clip; transition: background-color var(--dur-base) var(--ease-out); }
+  .who__photo { display: block; margin: calc(-1 * clamp(1.25rem, 1rem + 1.6vw, 2.5rem)); margin-block-end: var(--space-2); aspect-ratio: 21 / 9; overflow: clip; }
+  .who__photo :global(picture) { display: block; height: 100%; }
+  .who__photo :global(img) { width: 100%; height: 100%; object-fit: cover; transition: scale 0.8s var(--ease-out); }
+  .who__card:hover :global(img) { scale: 1.04; }
   .who__card:hover { background: var(--color-raised); }
-  .who__card p { color: var(--color-ink-muted); }
+  .who__card h3 { font-size: var(--text-2xl); }
+  .who__card p { color: var(--color-ink-muted); font-size: var(--text-lg); }
   .who__link { justify-self: start; margin-block-start: var(--space-3); padding-block: var(--space-2); font-size: var(--text-sm); font-weight: var(--weight-bold); text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; text-underline-offset: 0.4em; }
-  @media (max-width: 1023px) { .who__hang + .who__hang .who__line { height: var(--space-7); } }
-  @media (min-width: 1024px) {
-    .who__cards { grid-template-columns: repeat(3, 1fr); gap: var(--space-6); }
-    /* plates of different weight hang at different heights */
-    .who__hang:nth-child(2) { margin-block-start: 56px; margin-block-end: -56px; }
-    .who__hang:nth-child(2) .who__line { height: calc(clamp(56px, 9vw, 120px) + 56px); }
-    .who { padding-block-end: calc(var(--section-y) + 56px); }
-    .who__card { min-height: 280px; }
-    .who__link { align-self: end; }
-    .who__card { grid-template-rows: auto auto 1fr; }
-  }
 </style>

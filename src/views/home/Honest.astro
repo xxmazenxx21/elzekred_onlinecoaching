@@ -5,9 +5,9 @@ import { useTranslations, type Lang } from '../../i18n';
 interface Props { lang: Lang }
 const t = useTranslations(Astro.props.lang);
 ---
-<section class="honest" data-shot="honest" aria-labelledby="honest-title">
+<section class="honest" data-stop="honest" aria-labelledby="honest-title">
   <div class="container">
-    <div class="honest__box">
+    <div class="honest__box panel">
       <h2 id="honest-title">{t.honest.title}</h2>
       {t.honest.items.map((item) => <div><h3>{item.title}</h3><p>{item.text}</p></div>)}
     </div>
@@ -15,10 +15,10 @@ const t = useTranslations(Astro.props.lang);
 </section>
 
 <style>
-  .honest { padding-block-end: var(--section-y); }
-  .honest__box { display: grid; gap: var(--space-5); padding: var(--space-6) var(--space-5); border-radius: var(--radius-md); background: var(--color-raised); }
+  .honest { padding-block-end: 60vh; }
+  .honest__box { display: grid; gap: var(--space-5); padding: var(--space-6) var(--space-5); }
   .honest__box h2 { font-size: var(--text-2xl); }
   .honest__box h3 { font-size: var(--text-lg); margin-block-end: var(--space-2); }
   .honest__box p { color: var(--color-ink-muted); }
-  @media (min-width: 1024px) { .honest__box { grid-template-columns: 3fr 4fr 4fr; gap: var(--space-7); padding: var(--space-7); margin-inline-end: 64px; } }
+  @media (min-width: 1024px) { .honest__box { grid-template-columns: 3fr 4fr 4fr; gap: var(--space-7); padding: var(--space-7); } }
 </style>

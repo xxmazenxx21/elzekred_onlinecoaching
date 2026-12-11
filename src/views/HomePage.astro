@@ -1,11 +1,10 @@
 ---
 /**
- * Home — «البار — Raise the Bar» (docs/home-creative-treatment.md).
- * `.world` stacks three layers: the hero photo (z 0) → the shared 3D canvas, sticky behind the whole page, screen-blended
- * (z 1) → the sections (z 2). scenes/bar.ts directs the canvas from the [data-shot] sections.
+ * Home — «جوّه الجيم — Inside the Gym» (docs/gym-walkthrough-treatment.md).
+ * `.world` stacks three layers: the first still (z 0, until the canvas draws) → the shared 3D canvas, sticky behind the whole
+ * page (z 1) → the sections (z 2). scenes/gym.ts walks the camera from the [data-stop] elements.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
-import HeroPhoto from './home/HeroPhoto.astro';
 import Hero from './home/Hero.astro';
 import Who from './home/Who.astro';
 import Flex from './home/Flex.astro';
@@ -14,23 +13,20 @@ import Get from './home/Get.astro';
 import Packages from './home/Packages.astro';
 import Results from './home/Results.astro';
 import About from './home/About.astro';
+import Strip from './home/Strip.astro';
 import Faq from './home/Faq.astro';
 import Honest from './home/Honest.astro';
 import Final from './home/Final.astro';
-import { heroPreload } from '../lib/hero-photo';
 import { showResults } from '../data/offer';
 import { useTranslations, type Lang } from '../i18n';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useTranslations(lang);
-const preload = await heroPreload();
 ---
 <BaseLayout lang={lang} title={t.meta.title} description={t.meta.description} preloader headerOverlay>
-  <link slot="head" rel="preload" as="image" type="image/avif" imagesrcset={preload.srcset} imagesizes={preload.sizes} fetchpriority="high" />
   <div class="world">
-    <HeroPhoto lang={lang} />
-    <div class="world__stage" data-scene="bar"><div class="stage-host world__host" aria-hidden="true"></div></div>
+    <div class="world__stage" data-scene="gym"><div class="stage-host world__host" aria-hidden="true"></div></div>
     <div class="world__body">
       <Hero lang={lang} />
       <Who lang={lang} />
@@ -40,6 +36,7 @@ const preload = await heroPreload();
       <Packages lang={lang} />
       {showResults && <Results lang={lang} />}
       <About lang={lang} />
+      <Strip />
       <Faq lang={lang} />
       <Honest lang={lang} />
       <Final lang={lang} />
@@ -50,7 +47,8 @@ const preload = await heroPreload();
 <style>
   .world { position: relative; isolation: isolate; background: var(--color-bg); }
   .world__body { position: relative; z-index: 2; }
-  /* the canvas: one screen tall, stays on screen for the whole page. Black adds nothing under "screen". */
-  .world__stage { position: absolute; inset: 0; pointer-events: none; }
-  .world__stage .world__host { position: sticky; inset: 0 auto auto; height: 100vh; height: 100lvh; z-index: 1; mix-blend-mode: screen; }
+  .world__body > :global(*) { position: relative; isolation: isolate; }
+  /* the canvas: one screen tall, stays on screen for the whole page */
+  .world__stage { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+  .world__stage .world__host { position: sticky; inset: 0 auto auto; height: 100vh; height: 100lvh; }
 </style>

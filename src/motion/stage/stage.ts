@@ -9,7 +9,7 @@
  * canvas paints there (its DOM version hides itself with CSS) and loses it when the canvas leaves.
  * The shared canvas has NO depth buffer (the footage acts are flat layers). An act that needs real depth (solid
  * 3D models) draws them into its own render target, which has one, in `prerender`, and its `scene` is then just
- * the pass that puts that picture on the canvas (see acts/bar.ts). Still one renderer, one context.
+ * the pass that puts that picture on the canvas (see acts/gym). Still one renderer, one context.
  */
 import { gsap } from 'gsap';
 import { WebGLRenderer, type Camera, type Scene } from 'three';

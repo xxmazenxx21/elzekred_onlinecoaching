@@ -5,8 +5,8 @@
 **Elzekred — online coaching landing page**: one bilingual (Arabic / English) landing page for "Elzekred" (الزقرد), an
 online coach.
 
-**Status: the landing page is built** — «البار — Raise the Bar»: one line of volt light runs through the whole page.
-Storyboard, poses and budgets: `docs/home-creative-treatment.md`. How to add an act / scene / section: `docs/starter-notes.md`.
+**Status: the landing page is built** — «جوّه الجيم — Inside the Gym»: scrolling walks one camera through a 3D night gym
+(v1 «البار» = git tag `v1-bar`). Storyboard, plan and budgets: `docs/gym-walkthrough-treatment.md`. How to add an act / scene / section: `docs/starter-notes.md`.
 
 ## Client & content
 
@@ -19,8 +19,8 @@ Storyboard, poses and budgets: `docs/home-creative-treatment.md`. How to add an 
   `src/lib/whatsapp.ts`, never by hand.
 - **The Arabic copy is FINAL** (Egyptian colloquial, confident, short): fix typos only. English is a natural translation;
   keep HYROX, hybrid athlete, Zoom, periodization as terms.
-- **Brand**: ink / carbon / graphite, bone text, steel muted, **volt `#FFD300` = the only accent** (logo, CTAs, the light
-  bar, active states). Text on volt = ink.
+- **Brand**: ink / carbon / graphite, bone text, steel muted, **volt `#FFD300` = the only accent** (logo, CTAs, the neon
+  and lit gear of the gym, active states). Text on volt = ink.
 - **Photos** are WhatsApp resolution: never shown wider than their pixels; no gym brand plates, nobody but the coach.
 - Do not invent facts about the coach (results, certificates, testimonials, client names).
 
@@ -112,7 +112,7 @@ node scripts/qa-fps.mjs <url> 4        # scroll frame times with CPU throttling 
    ├─ components/                Header · Footer · Logo · Preloader · WhatsAppFloat + BgVideo · ImageSequence · Lottie
    ├─ i18n/                      ar.json · en.json (same keys) · index.ts helpers
    ├─ layouts/BaseLayout.astro   <html lang dir>, SEO, boot script, header / footer, motion init
-   ├─ lib/                       site.ts (name, URL, flags, nav) · whatsapp.ts (waLink) · hero-photo.ts · forms.ts
+   ├─ lib/                       site.ts (name, URL, flags, nav) · whatsapp.ts (waLink) · forms.ts
    ├─ data/                      offer.ts (every price, name, number and duration, once)
    ├─ motion/                    index.ts · config.ts · smooth-scroll.ts · near.ts · loops.ts · reel.ts · globals/ · scenes/
    │  └─ stage/                  3D layer: stage.ts (renderer + render scale) · index.ts (lazy entry) · tier.ts (WebGL or css) ·
@@ -169,7 +169,7 @@ node scripts/qa-fps.mjs <url> 4        # scroll frame times with CPU throttling 
 ## Logo
 
 - `src/assets/logo/mark.svg` = the ZK monogram. Parts are classes: `.mark-line` (its 5 centre lines: the intro draws them,
-  the 3D bar uses them as curves) and `.mark-shape` (the filled logo); keep both names.
+  the 3D neon sign uses them as curves) and `.mark-shape` (the filled logo); keep both names.
 - Always render it with `<Logo />`. Colors: `--logo-mark`, `--logo-accent`.
 
 ## Animation — read before ANY motion work

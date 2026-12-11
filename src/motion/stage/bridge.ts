@@ -3,37 +3,40 @@
  * Scenes write, acts read every frame. No three.js import here, so scenes stay light.
  * One plain exported object per act, every field commented with its range and its writer.
  */
+import type { LoopFrame } from '../loops';
 
 /**
- * What the line of light looks like (one function per pose in stage/acts/bar-poses.ts):
- *   mark     the ZK monogram in thin tubes             bar      the pull-up bar in the hero photo
- *   hang     a bar with three lines down to the cards  steel    the loaded barbell that breaks (steel.fall)
- *   ribbon   the five-band flowing ribbon              thread   the line through the journey's nodes
- *   margin   a quiet line at the end margin            objects  dumbbell · dumbbell + track · medal
- *   lift     the bar that carries the closing block up
+ * The walk through the gym: every stop and via point, in order (cameras: acts/gym/path.ts).
+ *   out door hall            street → under the shutter → the hall and the poster
+ *   base hybrid athlete      the three training zones      rack rings   the bar that drops · the rings that swing
+ *   mouth l0…l4 exit         locker corridor               get          dumbbell rack
+ *   pkA pkB pkC pass         the three platforms           results about turn   the framed brick wall
+ *   faq honest               bench area                    final        the pull-up rig
  */
-export type Pose = 'mark' | 'bar' | 'hang' | 'steel' | 'ribbon' | 'thread' | 'margin' | 'objects' | 'lift';
+export const WALK = [
+  'out', 'door', 'hall', 'base', 'hybrid', 'athlete', 'rack', 'rings', 'mouth', 'l0', 'l1', 'l2', 'l3', 'l4', 'exit',
+  'get', 'pkA', 'pkB', 'pkC', 'pass', 'results', 'about', 'turn', 'faq', 'honest', 'final',
+] as const;
+export type Stop = (typeof WALK)[number];
+export const at = Object.fromEntries(WALK.map((s, i) => [s, i])) as Record<Stop, number>;
 
-export const STRANDS = 5;
-export const POINTS = 96;                    // per strand
+export const STROKES = 5;
+export const POINTS = 40;                    // per neon stroke
 
-/** The bar — written every frame by scenes/bar.ts, read by acts/bar.ts. Lengths are CSS px, origin = top left of the screen. */
-export const bar = {
-  from: 'bar' as Pose,
-  to: 'bar' as Pose,
-  t: 0,                                      // 0…1 from → to
-  still: false,                              // reduced motion: time does not run
-  dir: 1 as 1 | -1,                          // 1 = LTR · -1 = RTL
-  markPoints: new Float32Array(STRANDS * POINTS * 2),   // the logo's 5 strokes, x y in 0…1 of `mark`
-  mark: { x: 0, y: 0, w: 0, h: 0 },          // where the monogram stands
-  photo: { x0: 0, y0: 0, x1: 0, y1: 0 },     // the real bar in the photo: left end → right end
-  grips: [0, 0, 0, 0] as [number, number, number, number],   // x ranges his two fists cover
-  hang: { y: 0, x: [0, 0, 0], end: [0, 0, 0] },
-  flexY: 0,                                  // centre line of the flex stage
-  fall: 0,                                   // 0 = straight · ~0.35 = bent · 1 = broken and gone
-  nodes: { x: [0, 0, 0, 0, 0], y: [0, 0, 0, 0, 0], lit: 0 },   // journey nodes · lit = y above which the thread is lit
-  marginX: 0,
-  slots: [{ x: 0, y: 0, s: 0 }, { x: 0, y: 0, s: 0 }, { x: 0, y: 0, s: 0 }],   // centre + height of each package's window
-  spin: [0, 0, 0],                           // extra turn per object (hover, scroll), radians
-  lift: { y: 0, x0: 0, x1: 0 },
+/** The gym — read every frame by acts/gym. */
+export const gym = {
+  dir: 1 as 1 | -1,                          // 1 = LTR · -1 = RTL: the gym is built mirrored          (scenes/gym.ts)
+  still: false,                              // reduced motion: no idle time, the camera cuts and cross-fades
+  k: 0,                                      // 0…WALK.length − 1: where on the walk the camera is       (scenes/gym.ts)
+  mark: new Float32Array(STROKES * POINTS * 2),   // the logo's 5 strokes, x y in 0…1 of its box         (scenes/gym.ts)
+  open: 0,                                   // 0…1 the shutter is up                                   (scenes/hero.ts)
+  rows: 0,                                   // 0…1 ceiling rows on, front to back, then the poster      (scenes/hero.ts)
+  drop: 0,                                   // 0 | 1 the loaded bar has fallen                         (scenes/flex.ts)
+  doors: 0,                                  // 0…5 lockers open                                        (scenes/journey.ts)
+  pairs: 0,                                  // 0…5 dumbbell pairs lit                                  (scenes/get.ts)
+  spot: -1,                                  // −1 all · 0…2 the platform with the spotlight            (scenes/packages.ts)
+  load: 0,                                   // 0 | 1 the long period: more plates                      (scenes/packages.ts)
+  lift: 0,                                   // 0…1 the last bar rises                                  (scenes/final.ts)
+  screens: [] as LoopFrame[],                // the footage on the TVs: run, belt, hands, ropes           (scenes/gym.ts)
+  mx: 0, my: 0,                              // −1…1 the mouse (desktop)                                (scenes/gym.ts)
 };

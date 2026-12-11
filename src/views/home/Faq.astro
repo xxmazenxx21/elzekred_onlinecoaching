@@ -1,14 +1,16 @@
 ---
 /** Questions: native <details> accordion (keyboard, screen readers and no-JS for free), one open at a time. */
+import Still from '../../components/Still.astro';
 import { useTranslations, type Lang } from '../../i18n';
 
 interface Props { lang: Lang }
 const t = useTranslations(Astro.props.lang);
 ---
-<section class="faq section" id="faq" data-shot="faq" aria-labelledby="faq-title">
-  <div class="container faq__in">
-    <h2 id="faq-title" class="on-ink" data-split="words">{t.faq.title}</h2>
-    <div class="faq__list on-ink">
+<section class="faq section" id="faq" data-stop="faq" aria-labelledby="faq-title">
+  <Still name="faq" />
+  <div class="container faq__in panel">
+    <h2 id="faq-title" data-split="words">{t.faq.title}</h2>
+    <div class="faq__list">
       {t.faq.items.map((item) => (
         <details name="faq">
           <summary><h3>{item.q}</h3><span class="faq__icon" aria-hidden="true"></span></summary>
@@ -34,5 +36,5 @@ const t = useTranslations(Astro.props.lang);
   details p { padding-block-end: var(--space-5); max-width: 42rem; font-size: var(--text-lg); line-height: 1.75; color: var(--color-ink-muted); }
   details::details-content { height: 0; overflow: clip; transition: height var(--dur-base) var(--ease-out), content-visibility var(--dur-base) allow-discrete; }
   details[open]::details-content { height: auto; }
-  @media (min-width: 1024px) { .faq__in { grid-template-columns: 5fr 7fr; gap: var(--space-8); padding-inline-end: 64px; } .faq__in h2 { position: sticky; top: 24vh; align-self: start; } }
+  @media (min-width: 1024px) { .faq__in { grid-template-columns: 5fr 7fr; gap: var(--space-8); padding: var(--space-7); } .faq__in h2 { position: sticky; top: 24vh; align-self: start; } }
 </style>
