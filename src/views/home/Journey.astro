@@ -1,0 +1,68 @@
+---
+/** The five steps. Scene: scenes/journey.ts lights each step as the light reaches its node · 3D: pose "thread" through [data-node]. */
+import { useTranslations, type Lang } from '../../i18n';
+
+interface Props { lang: Lang }
+const t = useTranslations(Astro.props.lang);
+---
+<section class="journey section" id="how" data-scene="journey" data-shot="journey" aria-labelledby="journey-title">
+  <div class="container journey__grid">
+    <h2 class="journey__title on-ink" id="journey-title">{t.journey.title}</h2>
+    <div class="journey__list">
+    <span class="journey__line still" aria-hidden="true"></span>
+    <ol class="journey__steps" role="list">
+      {t.journey.steps.map((s, i) => (
+        <li class="step">
+          <span class="step__node" data-node aria-hidden="true"></span>
+          <div class="step__body on-ink">
+            <span class="step__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <div class="step__text"><h3>{s.title}</h3><p>{s.text}</p></div>
+          </div>
+        </li>
+      ))}
+    </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .journey__grid { display: grid; gap: var(--space-7); }
+  .journey__list { position: relative; }
+  .journey__line { position: absolute; inset-inline-start: 11px; top: 0; bottom: 0; width: 2px; background: var(--color-accent); }
+  .step { position: relative; padding-inline-start: 56px; padding-block: var(--space-5) var(--space-8); }
+  .step__body { display: grid; gap: var(--space-2); }
+  .step__node {
+    position: absolute; inset-inline-start: 1px; top: calc(var(--space-5) + 1.2rem); width: 22px; height: 22px; border-radius: 50%;
+    background: var(--color-bg); border: 3px solid var(--color-accent);
+  }
+  .step__node::after { content: ''; position: absolute; inset: 2px; border-radius: 50%; background: var(--color-accent); }
+  .step__n { font-family: var(--font-number); font-size: clamp(3.5rem, 2rem + 6vw, 7.5rem); line-height: 1; color: var(--color-accent-ink); direction: ltr; justify-self: start; }
+  .step__text { display: grid; gap: var(--space-2); max-width: 34rem; }
+  .step__text h3 { font-size: var(--text-2xl); font-weight: var(--weight-bold); }
+  .step__text p { font-size: var(--text-lg); color: var(--color-ink-muted); }
+
+  /* with the scene: dark until the light arrives. Text stays AA at all times (colour steps, never opacity). */
+  .journey:global(.is-scrub) .step__n { color: transparent; -webkit-text-stroke: 1.5px var(--color-ink-muted); transition: color 0.5s var(--ease-out), -webkit-text-stroke-color 0.5s; }
+  .journey:global(.is-scrub) .step__node { border-color: var(--color-raised); transition: border-color 0.4s, box-shadow 0.6s; }
+  .journey:global(.is-scrub) .step__node::after { scale: 0; transition: scale 0.5s var(--ease-out); }
+  .journey:global(.is-scrub) .step h3 { color: var(--color-ink-muted); transition: color 0.5s; }
+  .journey:global(.is-scrub) .step:global(.is-lit) .step__n { color: var(--color-accent-ink); -webkit-text-stroke-color: transparent; }
+  .journey:global(.is-scrub) .step:global(.is-lit) .step__node { border-color: var(--color-accent); box-shadow: 0 0 32px 4px color-mix(in srgb, var(--color-accent) 55%, transparent); }
+  .journey:global(.is-scrub) .step:global(.is-lit) .step__node::after { scale: 1; }
+  .journey:global(.is-scrub) .step:global(.is-lit) h3 { color: var(--color-ink); }
+
+  @media (min-width: 1024px) {
+    .journey__grid { grid-template-columns: 5fr 7fr; gap: var(--space-8); align-items: start; }
+    .journey__title { position: sticky; top: 24vh; }
+    .step { padding-inline-start: 150px; padding-block: var(--space-7) 13vh; }
+    .step__body { grid-template-columns: max-content 1fr; column-gap: var(--space-6); align-items: start; }
+    .step__n { inline-size: 1.15em; }
+    .step__text { padding-block-start: var(--space-3); }
+    .step__node { top: calc(var(--space-7) + 2.6rem); }
+    /* with the 3D thread the nodes sway, so it weaves down between them */
+    :global(.js:not([data-tier='css'])) .step:nth-of-type(odd) .step__node { inset-inline-start: 1px; }
+    :global(.js:not([data-tier='css'])) .step:nth-of-type(even) .step__node { inset-inline-start: 76px; }
+    .step__node { inset-inline-start: 40px; }                  /* without the 3D thread: on a straight line */
+    .journey__line { inset-inline-start: 50px; }
+  }
+</style>

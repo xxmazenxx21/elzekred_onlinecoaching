@@ -1,0 +1,33 @@
+---
+/** The last call: the bar lifts the whole block up the screen and stops under the button. Scene: scenes/final.ts · 3D: pose "lift". */
+import { waLink } from '../../lib/whatsapp';
+import { useTranslations, type Lang } from '../../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+<section class="final" data-scene="final" data-shot="final" aria-labelledby="final-title">
+  <div class="final__sticky">
+    <div class="final__block container">
+      <h2 class="final__title" id="final-title">{t.final.title}</h2>
+      <p class="final__text">{t.final.text}</p>
+      <a class="btn btn--accent final__cta" data-lift href={waLink({ lang })} target="_blank" rel="noopener">{t.whatsapp.cta}</a>
+      <span class="final__bar still" aria-hidden="true"></span>
+    </div>
+  </div>
+</section>
+
+<style>
+  .final { position: relative; }
+  .final__sticky { min-height: 100vh; min-height: 100svh; display: grid; align-items: center; overflow: clip; }
+  .final__block { display: grid; justify-items: center; text-align: center; gap: var(--space-5); padding-block: var(--space-8); }
+  .final__title { font-size: var(--text-hero); line-height: 1.15; }
+  .final__text { font-size: var(--text-xl); max-width: 30ch; }
+  .final__cta { font-size: var(--text-lg); min-height: 64px; padding-inline: var(--space-7); }
+  .final__bar { width: 320px; max-width: 80%; height: 3px; background: var(--color-accent); margin-block-start: calc(-1 * var(--space-3)); }
+  .final:global(.is-scrub) { height: 200vh; height: 200lvh; }
+  .final:global(.is-scrub) .final__sticky { position: sticky; top: 0; height: 100vh; height: 100svh; }
+  .final:global(.is-scrub) .final__cta { transition: box-shadow 0.6s var(--ease-out), background-color var(--dur-fast); }
+  .final:global(.is-on) .final__cta { box-shadow: 0 0 70px 0 color-mix(in srgb, var(--color-accent) 55%, transparent); }
+</style>

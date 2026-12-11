@@ -1,0 +1,46 @@
+---
+/** Site footer: logo, the navigation (src/lib/site.ts), contact links (src/data/offer.ts), copyright. */
+import Logo from './Logo.astro';
+import { SITE_NAME, nav } from '../lib/site';
+import { contact } from '../data/offer';
+import { waLink } from '../lib/whatsapp';
+import { localizePath, useTranslations, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const year = new Date().getFullYear();
+const social = [
+  { href: waLink({ lang }), label: t.footer.whatsapp },
+  { href: contact.instagram, label: t.footer.instagram },
+  { href: contact.tiktok, label: t.footer.tiktok },
+].filter((l) => l.href);
+---
+<footer class="site-footer theme-dark">
+  <div class="container site-footer__in">
+    <Logo class="site-footer__mark" label={t.meta.siteName} />
+    <nav aria-label={t.nav.label}>
+      <ul role="list">
+        {nav.map((l) => <li><a href={localizePath(l.href, lang)}>{t.nav.items[l.key]}</a></li>)}
+      </ul>
+    </nav>
+    <ul role="list">
+      {social.map((l) => <li><a href={l.href} target="_blank" rel="noopener">{l.label}</a></li>)}
+    </ul>
+    <p><bdi>© {year} {SITE_NAME}</bdi></p>
+  </div>
+</footer>
+
+<style>
+  .site-footer { padding-block: var(--space-7) calc(var(--space-9) + env(safe-area-inset-bottom)); border-block-start: 1px solid var(--color-border); }
+  .site-footer__in { display: grid; gap: var(--space-5); justify-items: start; }
+  .site-footer :global(.site-footer__mark) { width: 72px; }
+  .site-footer ul { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); }
+  .site-footer a { color: var(--color-ink); text-decoration: none; font-size: var(--text-sm); display: inline-block; padding-block: var(--space-2); }
+  .site-footer a:hover { color: var(--color-accent-ink); }
+  .site-footer p { color: var(--color-ink-muted); font-size: var(--text-xs); }
+  @media (min-width: 1024px) {
+    .site-footer { padding-block: var(--space-7); }
+    .site-footer__in { grid-template-columns: auto 1fr auto auto; align-items: center; gap: var(--space-7); padding-inline-end: 72px; }  /* clear of the WhatsApp button */
+  }
+</style>

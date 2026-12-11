@@ -1,0 +1,59 @@
+---
+/** Who it is for: three cards hanging from the bar (3D: pose "hang"; the measured points are .who__bar and the cards). */
+import { packages } from '../../data/offer';
+import { useTranslations, type Lang } from '../../i18n';
+
+interface Props { lang: Lang }
+const t = useTranslations(Astro.props.lang);
+---
+<section class="who section" data-shot="who" aria-labelledby="who-title">
+  <div class="container">
+    <h2 class="who__title on-ink" id="who-title" data-split="words">{t.who.title}</h2>
+    <div class="who__rig">
+      <div class="who__bar" data-hang-bar aria-hidden="true"><span class="still"></span></div>
+      <ul class="who__cards" role="list">
+        {packages.map((p) => (
+          <li class="who__hang" data-hang>
+            <span class="who__line still" aria-hidden="true"></span>
+            <a class="who__card" href={`#${p.id}`}>
+              <h3>{t.who.items[p.id].title}</h3>
+              <p>{t.who.items[p.id].text}</p>
+              <span class="who__link">{t.who.link.replace('{name}', p.name)}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .who__title { max-width: 16em; }
+  .who__rig { position: relative; margin-block-start: var(--space-6); }
+  .who__bar { height: 1px; }
+  .who__bar .still { display: block; height: 3px; background: var(--color-accent); }
+  .who__cards { display: grid; gap: var(--space-7); padding-block-start: clamp(56px, 9vw, 120px); }
+  .who__hang { position: relative; }
+  .who__line { position: absolute; inset-inline-start: 50%; bottom: 100%; width: 2px; height: clamp(56px, 9vw, 120px); background: var(--color-accent); }
+  .who__card {
+    position: relative; height: 100%; display: grid; align-content: start; gap: var(--space-3);
+    padding: var(--space-6) var(--space-5); border-radius: var(--radius-md);
+    background: var(--color-surface); border: 1px solid var(--color-border); border-block-start: 3px solid var(--color-accent);
+    text-decoration: none; transform-origin: 50% 0;
+    transition: background-color var(--dur-base) var(--ease-out);
+  }
+  .who__card:hover { background: var(--color-raised); }
+  .who__card p { color: var(--color-ink-muted); }
+  .who__link { justify-self: start; margin-block-start: var(--space-3); padding-block: var(--space-2); font-size: var(--text-sm); font-weight: var(--weight-bold); text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; text-underline-offset: 0.4em; }
+  @media (max-width: 1023px) { .who__hang + .who__hang .who__line { height: var(--space-7); } }
+  @media (min-width: 1024px) {
+    .who__cards { grid-template-columns: repeat(3, 1fr); gap: var(--space-6); }
+    /* plates of different weight hang at different heights */
+    .who__hang:nth-child(2) { margin-block-start: 56px; margin-block-end: -56px; }
+    .who__hang:nth-child(2) .who__line { height: calc(clamp(56px, 9vw, 120px) + 56px); }
+    .who { padding-block-end: calc(var(--section-y) + 56px); }
+    .who__card { min-height: 280px; }
+    .who__link { align-self: end; }
+    .who__card { grid-template-rows: auto auto 1fr; }
+  }
+</style>

@@ -1,0 +1,105 @@
+---
+// Alexandria variable (Arabic + Latin) for all text, Anton (Latin) for numerals — only the subsets the page uses
+import '../styles/fonts.css';
+// preloaded: the file every first screen uses, so the text rarely paints in a fallback font first
+import arabic from '@fontsource-variable/alexandria/files/alexandria-arabic-wght-normal.woff2?url';
+import latin from '@fontsource-variable/alexandria/files/alexandria-latin-wght-normal.woff2?url';
+import '../styles/tokens.css';
+import '../styles/base.css';
+
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Preloader from '../components/Preloader.astro';
+import WhatsAppFloat from '../components/WhatsAppFloat.astro';
+import { SITE_URL } from '../lib/site';
+import { dirOf, switchLangPath, useTranslations, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  preloader?: boolean;      // only the home page plays the logo intro
+  headerOverlay?: boolean;  // transparent header over a dark hero 
+  noindex?: boolean;
+}
+const { lang, title, description, preloader = false, headerOverlay = false, noindex = false } = Astro.props;
+const t = useTranslations(lang);
+const path = Astro.url.pathname;
+const base = Astro.site ?? SITE_URL;
+const canonical = new URL(path, base);
+const arUrl = new URL(switchLangPath(path, 'ar'), base);
+const enUrl = new URL(switchLangPath(path, 'en'), base);
+---
+<!doctype html>
+<html lang={lang} dir={dirOf(lang)}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="ar" href={arUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="x-default" href={arUrl} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={t.meta.siteName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={lang === 'ar' ? 'ar_EG' : 'en_US'} />
+    <meta property="og:image" content={new URL('/og.jpg', base)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0A0A0A" /><!-- = --ink-950 (a meta tag cannot read a CSS token) -->
+    {(lang === 'ar' ? [arabic, latin] : [latin]).map((href) => (
+      <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />
+    ))}
+    <slot name="head" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <!-- Motion boot: see .claude/skills/site-motion/SKILL.md -->
+    <script is:inline>
+      (function () {
+        var html = document.documentElement;
+        html.classList.add('js');
+        try {
+          if (sessionStorage.getItem('site-intro')) html.classList.add('intro-seen');
+        } catch (e) { html.classList.add('intro-seen'); }
+        // Failsafe: the motion module adds .motion-boot as its first step. Module scripts always run BEFORE
+        // DOMContentLoaded (Chrome, Edge, Firefox, Safari), so this only fires when the module really did not
+        // run (download failed, script error, no ES modules) — never on a healthy browser, however slow the
+        // network: then the page drops .js and shows its plain no-JS version.
+        document.addEventListener('DOMContentLoaded', function () {
+          setTimeout(function () {
+            if (!html.classList.contains('motion-boot')) html.classList.remove('js');
+          }, 0);
+        });
+      })();
+    </script>
+  </head>
+  <body>
+    {preloader && <Preloader />}
+    <a class="skip-link" href="#main">{t.a11y.skip}</a>
+    <Header lang={lang} overlay={headerOverlay} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+    <WhatsAppFloat lang={lang} />
+
+    <script>
+      import { initMotion } from '../motion';
+      import { initForms } from '../lib/forms';
+      initForms();
+      initMotion();
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  /* main sits above the sticky footer so the footer is revealed like a curtain (desktop) */
+  main { position: relative; z-index: 1; background: var(--color-bg); }
+</style>

@@ -1,0 +1,42 @@
+---
+/** About the coach. Two real photos, both shown small (WhatsApp resolution: never upscaled). */
+import { Picture } from 'astro:assets';
+import back from '../../assets/media/about-back.jpg';
+import mirror from '../../assets/media/about-mirror.jpg';
+import { pending } from '../../data/offer';
+import { useTranslations, type Lang } from '../../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const sport = pending.sport[lang];
+const facts = [pending.certification[lang]].filter(Boolean);
+---
+<section class="about section" id="about" data-shot="about" aria-labelledby="about-title">
+  <div class="container about__in">
+    <div class="about__photos">
+      <div class="about__back"><div data-parallax="0.04"><Picture src={back} formats={['avif', 'webp']} widths={[320, 440]} sizes="(min-width: 1024px) 400px, 62vw" alt={t.about.altBack} loading="lazy" /></div></div>
+      <div class="about__mirror"><div data-parallax="0.12"><Picture src={mirror} formats={['avif', 'webp']} widths={[200, 264]} sizes="(min-width: 1024px) 240px, 40vw" alt={t.about.altMirror} loading="lazy" /></div></div>
+    </div>
+    <div class="about__text on-ink">
+      <h2 id="about-title" data-split="words">{t.about.title}</h2>
+      <p>{t.about.intro}{sport && ` ${sport}`}. {t.about.text}</p>
+      {facts.length > 0 && <ul class="about__facts" role="list">{facts.map((f) => <li>{f}</li>)}</ul>}
+    </div>
+  </div>
+</section>
+
+<style>
+  .about__in { display: grid; gap: var(--space-7); align-items: center; }
+  .about__photos { position: relative; display: flex; align-items: flex-end; padding-block-end: var(--space-6); }
+  .about__back { width: min(62vw, 400px); overflow: clip; border-radius: var(--radius-md); }
+  .about__mirror { width: min(40vw, 240px); margin-inline-start: -14vw; margin-block-end: calc(-1 * var(--space-6)); overflow: clip; border-radius: var(--radius-md); box-shadow: 0 0 0 6px var(--color-bg); }
+  .about__photos :global(img) { width: 100%; height: auto; }
+  .about__text { display: grid; gap: var(--space-5); }
+  .about__text p { font-size: var(--text-lg); line-height: 1.8; max-width: 38rem; }
+  .about__facts { display: flex; flex-wrap: wrap; gap: var(--space-3); color: var(--color-ink-muted); }
+  @media (min-width: 1024px) {
+    .about__in { grid-template-columns: auto 1fr; gap: var(--space-9); }
+    .about__mirror { margin-inline-start: -72px; }
+  }
+</style>

@@ -1,0 +1,168 @@
+---
+/**
+ * Site header: logo, the navigation (src/lib/site.ts), language switch, WhatsApp button, mobile menu.
+ * Hide/show + solid state: motion/globals/header.ts
+ */
+import Logo from './Logo.astro';
+import { nav } from '../lib/site';
+import { waLink } from '../lib/whatsapp';
+import { languages, localizePath, otherLang, switchLangPath, useTranslations, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  overlay?: boolean;   // true = transparent over a dark hero until you scroll
+}
+const { lang, overlay = false } = Astro.props;
+const t = useTranslations(lang);
+const to = otherLang(lang);
+const here = Astro.url.pathname;
+const links = nav.map((l) => ({ href: localizePath(l.href, lang), label: t.nav.items[l.key] }));
+// the 404 page exists once (Arabic, with an English link): its language switch goes to the other home page
+const switchHref = /^\/(en\/)?404\/?$/.test(here) ? localizePath('/', to) : switchLangPath(here, to);
+---
+<header class:list={['site-header theme-dark', { 'site-header--solid': !overlay }]} data-open="false">
+  <div class="site-header__inner container">
+    <a class="brand" href={localizePath('/', lang)} aria-label={`${t.meta.siteName} — ${t.a11y.home}`}>
+      <slot name="logo">
+        <Logo decorative class="brand__mark" />
+      </slot>
+    </a>
+
+    <nav id="site-nav" class="site-nav" aria-label={t.nav.label} data-lenis-prevent>
+      <ul role="list">
+        {links.map((l) => <li><a href={l.href} aria-current={l.href === here ? 'page' : undefined}>{l.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <div class="site-header__actions">
+      <a class="lang" href={switchHref} hreflang={to} lang={to}>{languages[to]}</a>
+      <a class="btn btn--accent site-header__cta" href={waLink({ lang })} target="_blank" rel="noopener">{t.whatsapp.cta}</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"
+              data-label-open={t.nav.menu} data-label-close={t.nav.close}>
+        <span class="visually-hidden">{t.nav.menu}</span>
+        <span class="menu-toggle__bars" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<script>
+  import { lenis } from '../motion/smooth-scroll';
+
+  const header = document.querySelector<HTMLElement>('.site-header')!;
+  const toggle = header.querySelector<HTMLButtonElement>('.menu-toggle')!;
+  const label = toggle.querySelector('.visually-hidden')!;
+  const nav = header.querySelector<HTMLElement>('#site-nav')!;
+
+  const setOpen = (open: boolean) => {
+    header.dataset.open = String(open);
+    toggle.setAttribute('aria-expanded', String(open));
+    label.textContent = open ? toggle.dataset.labelClose! : toggle.dataset.labelOpen!;
+    document.documentElement.classList.toggle('menu-open', open);
+    if (open) lenis?.stop(); else lenis?.start();
+  };
+  const items = () => [...nav.querySelectorAll<HTMLElement>('a[href], button:not([disabled])')]
+    .filter((el) => el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden');
+  toggle.addEventListener('click', () => {
+    const open = header.dataset.open !== 'true';
+    setOpen(open);
+    // keyboard: the menu comes before the toggle in the DOM — move focus into it, keep Tab inside while it is open
+    if (open) window.setTimeout(() => items()[0]?.focus({ preventScroll: true }), 60);
+  });
+  // a link to a section of this page closes the menu
+  nav.addEventListener('click', (e) => { if ((e.target as Element).closest('a') && header.dataset.open === 'true') setOpen(false); });
+  header.addEventListener('keydown', (e) => {
+    if (e.key !== 'Tab' || header.dataset.open !== 'true') return;
+    const ring = [toggle, ...items()];
+    const at = ring.indexOf(document.activeElement as HTMLElement);
+    if (at < 0) return;
+    const next = (at + (e.shiftKey ? -1 : 1) + ring.length) % ring.length;
+    e.preventDefault();
+    ring[next].focus();
+  });
+  // Esc closes the mobile menu (focus back to the button that opened it)
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || header.dataset.open !== 'true') return;
+    const inside = nav.contains(document.activeElement);
+    setOpen(false);
+    if (inside) toggle.focus();
+  });
+</script>
+
+<style>
+  .site-header {
+    position: fixed;
+    inset-inline: 0;
+    top: 0;
+    z-index: var(--z-header);
+    background: transparent;
+    transition: transform var(--dur-base) var(--ease-out), background-color var(--dur-base) var(--ease-out);
+  }
+  /* over the hero: a soft dark fade keeps the nav readable on bright footage */
+  .site-header::before {
+    content: ''; position: absolute; inset: 0 0 -40px 0; z-index: -1; pointer-events: none;
+    background: linear-gradient(to bottom, color-mix(in srgb, var(--color-bg) 60%, transparent), transparent);
+    transition: opacity var(--dur-base) var(--ease-out);
+  }
+  .site-header:global(.is-solid)::before, .site-header:global(.is-hidden)::before,
+  .site-header.site-header--solid::before { opacity: 0; }
+  .site-header:global(.is-solid) {
+    background: color-mix(in srgb, var(--color-bg) 88%, transparent);
+    backdrop-filter: blur(12px);
+  }
+  .site-header.site-header--solid { background: var(--color-bg); }
+  /* without JS nothing can turn the overlay header solid: let it scroll away with the hero instead */
+  :global(html:not(.js)) .site-header:not(.site-header--solid) { position: absolute; }
+  .site-header:global(.is-hidden) { transform: translateY(-100%); }
+
+  .site-header__inner { display: flex; align-items: center; gap: var(--space-5); min-height: 76px; }
+  .brand { display: inline-flex; align-items: center; gap: var(--space-3); text-decoration: none; }
+  .brand :global(.brand__mark) { width: 52px; }
+  .site-header__cta { min-height: 44px; padding: var(--space-2) var(--space-4); }
+
+  .site-nav { margin-inline-start: auto; }
+  .site-nav ul { display: flex; gap: var(--space-5); }
+  .site-nav a { text-decoration: none; font-size: var(--text-sm); color: var(--color-ink-muted); }
+  .site-nav a:hover, .site-nav a[aria-current='page'] { color: var(--color-ink); }
+  .site-header:not(.site-header--solid):not(:global(.is-solid)) .site-nav a { color: var(--color-ink); }
+
+  .site-header__actions { display: flex; align-items: center; gap: var(--space-4); }
+  .lang { font-size: var(--text-sm); text-decoration: none; padding-block: var(--space-2); }
+
+  .menu-toggle { display: none; width: 44px; height: 44px; place-items: center; }
+  .menu-toggle__bars, .menu-toggle__bars::before, .menu-toggle__bars::after {
+    display: block; width: 22px; height: 2px; background: currentColor; border-radius: 2px;
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+  .menu-toggle__bars { position: relative; }
+  .menu-toggle__bars::before, .menu-toggle__bars::after { content: ''; position: absolute; inset-inline-start: 0; }
+  .menu-toggle__bars::before { top: -7px; }
+  .menu-toggle__bars::after { top: 7px; }
+
+  @media (max-width: 1023px) {
+    .menu-toggle { display: grid; }
+    .site-nav { margin: 0; }
+    .site-header__actions { margin-inline-start: auto; }
+    .site-header__inner { gap: var(--space-3); }
+    .site-header__actions { gap: var(--space-3); }
+    .site-header__cta { padding-inline: 0.75rem; font-size: var(--text-xs); }
+    :global(.js) .site-nav {
+      position: fixed; inset: 76px 0 0 0;
+      background: var(--color-bg);
+      padding: var(--space-7) var(--space-6);
+      opacity: 0; visibility: hidden; overflow-y: auto;
+      transition: opacity var(--dur-base) var(--ease-out), visibility var(--dur-base);
+    }
+    :global(.js) .site-nav ul { flex-direction: column; gap: var(--space-5); }
+    :global(.js) .site-nav a { font-size: var(--text-xl); color: var(--color-ink); }
+    .site-header[data-open='true'] .site-nav { opacity: 1; visibility: visible; }
+    /* the menu is fixed to the viewport: the solid header's blur would trap it inside the bar */
+    .site-header[data-open='true'] { background: var(--color-bg); backdrop-filter: none; }
+    .site-header[data-open='true'] .menu-toggle__bars { background: transparent; }
+    .site-header[data-open='true'] .menu-toggle__bars::before { transform: translateY(7px) rotate(45deg); }
+    .site-header[data-open='true'] .menu-toggle__bars::after { transform: translateY(-7px) rotate(-45deg); }
+    /* no JS: no menu to open (the footer carries the same links) */
+    :global(html:not(.js)) .menu-toggle { display: none; }
+    :global(html:not(.js)) .site-nav { display: none; }
+  }
+</style>

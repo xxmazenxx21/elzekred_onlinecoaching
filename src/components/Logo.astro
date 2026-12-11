@@ -1,0 +1,28 @@
+---
+/**
+ * The logo mark (src/assets/logo/mark.svg), inlined so CSS can color it and GSAP can animate its parts:
+ * .mark-line (the 5 centre lines) · .mark-shape (the filled logo). Colors: --logo-mark / --logo-accent (tokens.css).
+ * `lines` shows the strokes (light tubes) instead of the filled logo. Logos never flip in RTL.
+ */
+import raw from '../assets/logo/mark.svg?raw';
+import { SITE_NAME } from '../lib/site';
+
+interface Props {
+  decorative?: boolean;   // true when a text label is next to it (hides it from screen readers)
+  label?: string;
+  lines?: boolean;
+  class?: string;
+}
+const { decorative = false, label = SITE_NAME, lines = false, class: className } = Astro.props;
+
+const clean = raw.replace(/<!--[\s\S]*?-->/g, '').replace(lines ? / *<path class="mark-shape"[^>]*\/>/ : /<g class="mark-lines"[\s\S]*?<\/g>/, '');
+const svg = decorative
+  ? clean.replace('role="img" aria-label="Logo"', 'aria-hidden="true" focusable="false"')
+  : clean.replace('aria-label="Logo"', `aria-label="${label}"`);
+---
+<span class:list={['logo', className]} set:html={svg} />
+
+<style>
+  .logo { display: inline-block; line-height: 0; }
+  .logo :global(svg) { width: 100%; height: auto; overflow: visible; }
+</style>

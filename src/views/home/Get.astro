@@ -1,0 +1,22 @@
+---
+/** What you get: a calm list. 3D: the thread rests in the end margin. */
+import { useTranslations, type Lang } from '../../i18n';
+
+interface Props { lang: Lang }
+const t = useTranslations(Astro.props.lang);
+---
+<section class="get section" data-shot="get" aria-labelledby="get-title">
+  <div class="container get__in">
+    <h2 id="get-title" class="on-ink" data-split="words">{t.get.title}</h2>
+    <ul class="get__list on-ink" role="list">
+      {t.get.items.map((item) => <li data-reveal="up">{item}</li>)}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .get__in { display: grid; gap: var(--space-6); }
+  .get__list li { padding-block: clamp(1.1rem, 2.2vw, 2rem); border-block-end: 1px solid var(--color-border); font-size: var(--text-2xl); font-weight: var(--weight-bold); line-height: 1.35; }
+  .get__list li:first-child { border-block-start: 1px solid var(--color-border); }
+  @media (min-width: 1024px) { .get__in { grid-template-columns: 5fr 7fr; gap: var(--space-8); padding-inline-end: 64px; } }
+</style>

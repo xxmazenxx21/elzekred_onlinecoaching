@@ -1,0 +1,97 @@
+{
+  "meta": {
+    "siteName": "Zekred",
+    "title": "Zekred | Online coaching — training & nutrition",
+    "description": "A training and nutrition plan made for you, built in {readyMin} to {readyMax} hours and adjusted every time life changes. Start on WhatsApp."
+  },
+  "a11y": { "skip": "Skip to content", "home": "Home page", "newTab": "opens WhatsApp" },
+  "nav": {
+    "label": "Main navigation",
+    "menu": "Open menu",
+    "close": "Close menu",
+    "items": { "packages": "Packages", "how": "How it works", "results": "Results", "about": "About me", "faq": "FAQ" }
+  },
+  "footer": { "whatsapp": "WhatsApp", "instagram": "Instagram", "tiktok": "TikTok" },
+  "whatsapp": {
+    "cta": "Start on WhatsApp",
+    "start": "Hi coach, I want to start training with you",
+    "join": "Hi coach, I want to join the {pkg} package — {period}"
+  },
+  "hero": {
+    "eyebrow": "Online coaching · Training & nutrition",
+    "title": "Raise the bar.",
+    "sub": "A training and nutrition plan made for you. Ready in {readyMin} to {readyMax} hours, and adjusted every time life changes.",
+    "packages": "See the packages",
+    "micro": ["Ongoing follow-up", "Nutrition adjusted every {nutritionDays} days", "Refund within the first {refundHours} hours"],
+    "alt": "Zekred from behind, hanging from a pull-up bar in a dark gym"
+  },
+  "who": {
+    "title": "A plan that fits you, not everyone.",
+    "link": "See the {name} package",
+    "items": {
+      "base": { "title": "You want to get lean and build muscle", "text": "and your day is packed with work and studying." },
+      "hybrid": { "title": "Hybrid athlete", "text": "You love lifting and you love running, HYROX or CrossFit, and you want both to move forward together." },
+      "athlete": { "title": "You play a sport", "text": "Judo, football, any sport: you want a stronger, faster body and fewer injuries." }
+    }
+  },
+  "flex": {
+    "a": { "title": "A plan that can’t bend… breaks.", "text": "Tried a ready-made program off the internet? A diet that doesn’t fit your day? One busy week and you stopped? The problem isn’t you. The plan stood still and you didn’t." },
+    "b": { "title": "My method is flexible.", "text": "Your plan is built on your real time and the food you really eat, and it changes with your exams, travel, work pressure and competitions. So you enjoy the road. Those who enjoy it keep going, and those who keep going get there." }
+  },
+  "journey": {
+    "title": "From the first message to the day you see the difference.",
+    "steps": [
+      { "title": "A WhatsApp message", "text": "Tell me your goal and pick your package." },
+      { "title": "A Zoom call", "text": "A full assessment: your goal, your day, your food, your training and your sports history." },
+      { "title": "Your plan, ready in {readyRange} hours", "text": "Training and nutrition made for you and nobody else." },
+      { "title": "Ongoing follow-up", "text": "We talk regularly so you stay on track. How often depends on your package." },
+      { "title": "Adjustments", "text": "Nutrition every {nutritionDays} days based on your progress, training whenever we need to." }
+    ]
+  },
+  "get": {
+    "title": "What do you get?",
+    "items": ["A training program made for you", "A meal plan from the food you really eat", "A how-to video for every exercise", "Your program online, right on your phone", "Ongoing follow-up and adjustments"]
+  },
+  "packages": {
+    "title": "Pick your package.",
+    "toggle": "Subscription length",
+    "periods": { "m1": "1 month", "m3": "{months} months" },
+    "per": { "m1": "month", "m3": "{months} months" },
+    "save": "save",
+    "currency": "EGP",
+    "cta": "Join {name}",
+    "note": "Prices in Egyptian pounds.",
+    "items": {
+      "base": { "for": "For getting lean and in shape", "text": "You want to drop fat and build muscle, but your day is packed with work and studying. You get a training program and a meal plan built on your time and your real food, with nutrition adjusted every {nutritionDays} days based on your progress. We check in twice a week so you keep moving." },
+      "hybrid": { "for": "For being strong and lasting longer, both at once", "text": "You love lifting and you love running, HYROX or CrossFit, and you don’t want one to eat the other. You get a program that spreads strength and endurance over your week so both move forward, and nutrition that fuels all of it. We check in every {hybridHours} hours and change the training whenever we need to." },
+      "athlete": { "for": "For players who want to level up in their sport", "text": "You play judo, football or any sport, and you want a stronger, faster body with fewer injuries. You get physical preparation built on your sport and your match and competition calendar (periodization for your season), plus nutrition and prep for competitions and making weight." }
+    }
+  },
+  "results": { "title": "Real results.", "before": "Before", "after": "After", "slide": "Drag to compare before and after", "soon": "Photo coming soon" },
+  "about": {
+    "title": "I do what I’ll ask you to do.",
+    "intro": "I’m Zekred, a hybrid athlete. I train strength and endurance in the same week, and I compete in my sport",
+    "text": "That’s how I know how to move both forward without one eating the other, and how to make a plan work with a real life, not a perfect one.",
+    "altMirror": "Zekred taking a photo in the gym mirror",
+    "altBack": "Zekred’s back muscles while hanging from the bar"
+  },
+  "faq": {
+    "title": "Questions before you join",
+    "items": [
+      { "q": "Is it expensive?", "a": "{base} is {basePrice} EGP a month, around {basePerDay} EGP a day, with training and nutrition made for you and ongoing follow-up. Join for {months} months and you save. And if it isn’t for you, you can get your money back within the first {refundHours} hours." },
+      { "q": "I’m not sure I can commit.", "a": "That’s why the plan is built around your day, not the other way round. And the follow-up is there so that if you lose a week, we get back fast." },
+      { "q": "Does online coaching really work?", "a": "Results come from the right plan, follow-up and constant adjustment, not from someone standing next to you in the gym." },
+      { "q": "How do I get my program?", "a": "Online. You open it on your phone, with a how-to video for every exercise." },
+      { "q": "When is my plan ready?", "a": "Within {readyMin} to {readyMax} hours of our Zoom call." }
+    ]
+  },
+  "honest": {
+    "title": "Before you join",
+    "items": [
+      { "title": "Who can’t join", "text": "If you have a chronic illness I can’t take you on. Your case needs medical supervision first." },
+      { "title": "Refunds", "text": "Within the first {refundHours} hours of joining, you can get your money back." }
+    ]
+  },
+  "final": { "title": "Ready to raise the bar?", "text": "Message me on WhatsApp and we’ll set up the Zoom call." },
+  "notFound": { "title": "Page not found", "text": "The page may have moved or no longer exists.", "back": "Back to home" }
+}

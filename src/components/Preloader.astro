@@ -1,0 +1,19 @@
+---
+/** First-visit logo intro (motion/scenes/preloader.ts). Never shown without JS. */
+import Logo from './Logo.astro';
+---
+<div class="preloader theme-dark" data-scene="preloader" aria-hidden="true">
+  <div class="preloader__mark">
+    <Logo decorative lines class="preloader__lines" />
+    <Logo decorative class="preloader__shape" />
+  </div>
+</div>
+
+<style>
+  .preloader { position: fixed; inset: 0; z-index: var(--z-preloader); place-items: center; background: none; }
+  .preloader::before { content: ''; position: absolute; inset: 0; background: var(--color-bg); opacity: var(--curtain, 1); }
+  .preloader__mark { position: relative; width: min(44vw, 260px); }
+  .preloader__mark :global(.logo) { display: block; }
+  .preloader__mark :global(.preloader__shape) { position: absolute; inset: 0; }
+  .preloader__mark :global(.mark-lines) { stroke-width: 9; filter: drop-shadow(0 0 10px var(--color-accent)); }
+</style>

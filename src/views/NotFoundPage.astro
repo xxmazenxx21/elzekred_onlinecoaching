@@ -1,0 +1,25 @@
+---
+/** 404 — exists once (Arabic) and links to both home pages. */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { localizePath, useTranslations, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const en = useTranslations('en');
+---
+<BaseLayout lang={lang} title={t.notFound.title} description={t.notFound.text} noindex headerOverlay>
+  <section class="nf theme-dark" aria-labelledby="nf-title">
+    <div class="container nf__in">
+      <h1 id="nf-title">{t.notFound.title}</h1>
+      <p class="lead">{t.notFound.text}</p>
+      <a class="btn btn--accent" href={localizePath('/', lang)}>{t.notFound.back}</a>
+      {lang === 'ar' && <a lang="en" dir="ltr" href={localizePath('/', 'en')}>{en.notFound.back} (English)</a>}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .nf { min-height: 100svh; display: grid; align-items: center; padding-block: var(--space-9); }
+  .nf__in { display: grid; justify-items: start; gap: var(--space-5); }
+</style>
